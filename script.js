@@ -15,13 +15,18 @@ function newInputForm(){
   isformOpen = true;
 
   let newForm = document.createElement('form');
-  let inputField = document.createElement('input');
+  let inputField = document.createElement('textarea');
   let submit = document.createElement('button');
 
-  inputField.setAttribute('type', 'text');
   submit.setAttribute('type', 'Submit');
   submit.textContent = 'Submit';
 
+  // auto expand text area
+  inputField.addEventListener('input', () => {
+    inputField.style.height = 'auto';
+    inputField.style.height = inputField.scrollHeight + 'px';
+  });
+  
   newForm.appendChild(inputField);
   newForm.appendChild(submit);
   taskContainer.appendChild(newForm);
@@ -55,13 +60,19 @@ function displayTasks(){
     editBtn.addEventListener('click', () =>{
       
       const editForm = document.createElement('form');
-      const editInput = document.createElement('input');
+      const editInput = document.createElement('textarea');
       const saveBtn = document.createElement('button');
       const cancelBtn = document.createElement('button');
 
       taskText.style.display = 'none';
       editBtn.style.display = 'none';
-      deletBtn.style.display = 'none';
+      deleteBtn.style.display = 'none';
+
+      // auto expanding textarea
+      editInput.addEventListener('input', () => {
+        editInput.style.height = 'auto';
+        editInput.style.height = editInput.scrollHeight + 'px';
+      });
 
       editForm.appendChild(editInput);
       editForm.appendChild(saveBtn);
@@ -69,7 +80,6 @@ function displayTasks(){
       li.appendChild(editForm);
       
       editInput.value = task;
-      editInput.type = 'text';
 
       saveBtn.textContent = 'Save';
       saveBtn.type = 'submit';
@@ -93,20 +103,20 @@ function displayTasks(){
         editForm.remove();
         taskText.style.display = '';
         editBtn.style.display = '';
-        deletBtn.style.display = '';
+        deleteBtn.style.display = '';
       });
      });
     li.appendChild(editBtn);
     
     // Delete button for each task
-    const deletBtn = document.createElement('button');
-    deletBtn.textContent = 'Delete';
-    deletBtn.addEventListener('click', () =>{
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Delete';
+    deleteBtn.addEventListener('click', () =>{
      taskArray.splice(index,1);
      saveTasks();
      displayTasks();
     });
-    li.appendChild(deletBtn);
+    li.appendChild(deleteBtn);
     taskContainer.appendChild(li);    
   })
 }
