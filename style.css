@@ -83,7 +83,7 @@ body {
 /* Main buttons (Add Task) */
 .button {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   gap: 15px;
   margin-top: 25px;
   flex-wrap: wrap;
@@ -111,6 +111,10 @@ body {
 .button button:active {
   transform: translateY(1px);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+#whatsapp:hover {
+  color: lawngreen;
 }
 
 /* Task action buttons (Edit/Delete) */
@@ -177,6 +181,7 @@ body {
 /* Cancel button - Gray */
 #task-list form button[type="button"] {
   background-color: #9e9e9e;
+  border-radius: 5px;
 }
 
 #task-list form button[type="button"]:hover {
@@ -294,7 +299,7 @@ body {
   }
 
   .button button {
-    width: 100%;
+    width: 40%;
     padding: 12px 20px;
   }
 }

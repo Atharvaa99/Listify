@@ -2,7 +2,23 @@ let taskArray =JSON.parse(localStorage.getItem('tasks')) || [];
 
 const addButton = document.getElementById('create');
 const taskContainer = document.getElementById('task-list');
+const whatsapp = document.getElementById('whatsapp');
 let isformOpen = false;
+
+// Whatsapp integration
+function sendList(){
+  if(taskArray.length === 0) {
+    alert('Nothing to share');
+    return
+  }
+  const message = taskArray.map((tasks, index) => `${index + 1}. ${tasks}`).join('\n');
+  const encodedMessage = encodeURIComponent(message);
+  const whatsappUrl = `https://wa.me/?text=${encodedMessage}`;
+
+  window.open(whatsappUrl, '_blank');
+}
+// event listener to whatsapp button
+whatsapp.addEventListener('click',sendList);
 
 // Function to save tasks in Local Storage
 function saveTasks(){
@@ -17,9 +33,12 @@ function newInputForm(){
   let newForm = document.createElement('form');
   let inputField = document.createElement('textarea');
   let submit = document.createElement('button');
+  let cancel = document.createElement('button');
 
   submit.setAttribute('type', 'Submit');
   submit.textContent = 'Submit';
+  cancel.type = 'button';
+  cancel.textContent = 'Cancel';
 
   // auto expand text area
   inputField.addEventListener('input', () => {
@@ -29,10 +48,14 @@ function newInputForm(){
   
   newForm.appendChild(inputField);
   newForm.appendChild(submit);
+  newForm.appendChild(cancel);
   taskContainer.appendChild(newForm);
 
   inputField.focus();
-  
+  cancel.addEventListener('click', () =>{
+    newForm.remove();
+    isformOpen = false;
+  });
    newForm.addEventListener('submit', (e) => {
     e.preventDefault();
     let newTask = inputField.value;
@@ -122,10 +145,7 @@ function displayTasks(){
 }
 
 // Adding Event Listener to Add button
-addButton.addEventListener('click', () =>{
-  displayTasks();
-  newInputForm();
-});
+addButton.addEventListener('click',newInputForm);
 
 
 // On load
